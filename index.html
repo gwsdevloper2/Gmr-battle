@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Gmr Battle</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Teko:wght@400;500;600;700&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --gold:      #f5c518;
+      --navy:      #0b1c3a;
+      --blue1:     #0d47a1;
+      --blue2:     #1565c0;
+      --blue3:     #1976d2;
+      --blue4:     #0a2c6e;
+      --blue5:     #0d3b8c;
+      --white:     #ffffff;
+      --text-gray: #666666;
+      --text-dark: #111111;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--white);
+      color: var(--text-dark);
+      overflow-x: hidden;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    /* ───── NAVBAR ───── */
+    .navbar {
+      background: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      min-height: 64px;
+    }
+
+    .nav-brand { display: flex; align-items: center; gap: 10px; }
+
+    .logo-box {
+      width: 52px; height: 52px;
+      background: var(--blue2);
+      border: 2px solid var(--gold);
+      border-radius: 6px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .logo-box svg { width: 38px; height: 38px; }
+
+    .brand-name {
+      font-family: 'Teko', sans-serif;
+      font-size: 20px; font-weight: 600;
+      color: var(--gold);
+      letter-spacing: 2px; line-height: 1;
+    }
+
+    .hamburger-btn {
+      background: none; border: none; cursor: pointer;
+      padding: 4px; display: flex; flex-direction: column; gap: 5px;
+    }
+    .hamburger-btn span { width: 26px; height: 3px; background: var(--white); border-radius: 2px; display: block; }
+
+    .nav-dropdown {
+      display: none; position: absolute;
+      top: 64px; right: 0;
+      background: var(--navy); min-width: 200px;
+      border-left: 1px solid var(--blue2);
+      border-bottom: 1px solid var(--blue2); z-index: 999;
+    }
+    .nav-dropdown.show { display: block; }
+    .nav-dropdown a {
+      display: block; padding: 14px 20px;
+      color: var(--white); text-decoration: none;
+      font-size: 15px; font-weight: 500;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .nav-dropdown a:hover { background: var(--blue2); }
+
+    /* ───── HERO ───── */
+    .hero {
+      background: linear-gradient(120deg, #0f3460 0%, #1565c0 55%, #1a237e 100%);
+      padding: 28px 20px 36px;
+      display: flex; justify-content: space-between;
+      align-items: flex-start; gap: 12px;
+      position: relative; overflow: hidden; min-height: 200px;
+    }
+    .hero::after {
+      content: ''; position: absolute;
+      top: -30px; right: -30px;
+      width: 180px; height: 180px;
+      background: rgba(255,255,255,0.05);
+      border-radius: 50%; pointer-events: none;
+    }
+
+    .hero-left h1 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 22px; font-weight: 700;
+      color: var(--white); margin-bottom: 4px;
+    }
+    .hero-left p {
+      font-size: 13px; font-weight: 400;
+      color: rgba(255,255,255,0.85); margin-bottom: 20px;
+    }
+
+    .btn-hero {
+      display: inline-block; padding: 9px 20px;
+      border: 2px solid var(--white); border-radius: 5px;
+      color: var(--white);
+      font-family: 'Poppins', sans-serif;
+      font-size: 12px; font-weight: 600; letter-spacing: 1px;
+      text-decoration: none; background: transparent; cursor: pointer;
+      transition: all 0.3s;
+    }
+    .btn-hero:hover { background: var(--white); color: var(--blue2); }
+
+    .hero-right {
+      min-width: 110px; height: 85px;
+      background: rgba(255,255,255,0.10);
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.18);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; overflow: hidden;
+    }
+    .hero-right-inner {
+      width: 100%; height: 100%;
+      background: linear-gradient(135deg, rgba(21,101,192,0.6), rgba(13,71,161,0.8));
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 4px; padding: 8px;
+    }
+    .hero-right-inner svg { width: 32px; height: 32px; fill: rgba(255,255,255,0.7); }
+    .hero-right-inner span {
+      font-size: 9px; font-weight: 600;
+      color: rgba(255,255,255,0.6); letter-spacing: 0.5px; text-align: center;
+    }
+
+    /* ───── BLACK LOGO SECTION ───── */
+    .logo-center-section {
+      background: #000000;
+      padding: 52px 20px 46px; text-align: center;
+    }
+
+    .hex-logo-wrap {
+      width: 120px; height: 120px;
+      margin: 0 auto 16px; position: relative;
+    }
+    .hex-logo-wrap svg.hex-bg {
+      width: 120px; height: 120px;
+      position: absolute; top: 0; left: 0;
+    }
+    .hex-logo-wrap svg.hex-inner-icon {
+      width: 60px; height: 60px;
+      position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    .logo-center-section h2 {
+      font-family: 'Teko', sans-serif;
+      font-size: 38px; font-weight: 600;
+      color: var(--gold); letter-spacing: 5px; line-height: 1;
+    }
+
+    /* ───── ABOUT ───── */
+    .about-section {
+      background: var(--white);
+      padding: 48px 28px 30px; text-align: center;
+    }
+    .about-section h2 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 21px; font-weight: 700;
+      color: var(--text-dark); margin-bottom: 14px;
+    }
+
+    .diamond-divider {
+      display: flex; align-items: center; justify-content: center;
+      gap: 5px; margin-bottom: 18px;
+    }
+    .diamond-divider .line { width: 40px; height: 1.5px; background: #aaa; }
+    .diamond-divider .diamond {
+      width: 9px; height: 9px; background: #555; transform: rotate(45deg);
+    }
+
+    .about-section p {
+      font-size: 14px; font-weight: 400;
+      color: #555; line-height: 1.8; text-align: center;
+    }
+
+    /* ───── FEATURES ───── */
+    .features-section {
+      background: var(--white); padding: 10px 28px 20px;
+    }
+
+    .feature-block { text-align: center; margin-bottom: 34px; }
+
+    .feat-icon-wrap {
+      width: 62px; height: 62px;
+      background: var(--blue2); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 14px;
+    }
+    .feat-icon-wrap svg { width: 28px; height: 28px; fill: var(--white); }
+
+    .feature-block h3 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 14px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 1.5px;
+      color: var(--text-dark); margin-bottom: 10px;
+    }
+    .feature-block p {
+      font-size: 13px; font-weight: 400;
+      color: #555; line-height: 1.75; text-align: center;
+    }
+
+    /* ───── PRIZE ───── */
+    .prize-section { background: var(--white); padding: 10px 28px 44px; }
+    .prize-section h3 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 17px; font-weight: 700;
+      color: var(--text-dark); line-height: 1.5; margin-bottom: 14px;
+    }
+    .prize-section p {
+      font-size: 13px; font-weight: 400; color: #555; line-height: 1.75;
+    }
+
+    /* ───── BLUE INFO SECTION ───── */
+    .blue-info-section {
+      background: linear-gradient(180deg, #1565c0 0%, #0d3b8c 50%, #0a1f58 100%);
+      padding: 0;
+    }
+
+    .info-row {
+      display: flex; align-items: flex-start;
+      justify-content: space-between; gap: 10px;
+      padding: 15px 20px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .info-row:last-child { border-bottom: none; }
+
+    .info-text h4 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 14px; font-weight: 600;
+      color: var(--white); margin-bottom: 3px; line-height: 1.3;
+    }
+    .info-text p {
+      font-size: 12px; font-weight: 400;
+      color: rgba(255,255,255,0.78); line-height: 1.5;
+    }
+
+    .ad-tag {
+      min-width: 32px; height: 32px;
+      border: 2px dashed rgba(255,255,255,0.45);
+      border-radius: 6px;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .ad-tag span { font-size: 10px; font-weight: 700; color: rgba(255,255,255,0.7); }
+
+    /* ───── TOURNAMENTS PLAYED ───── */
+    .tournaments-section {
+      background: linear-gradient(180deg, #0a1f58 0%, #091840 100%);
+      padding: 46px 20px; text-align: center;
+    }
+
+    .tour-icon {
+      width: 80px; height: 80px; background: var(--blue2);
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 16px;
+    }
+    .tour-icon svg { width: 40px; height: 40px; fill: var(--white); }
+
+    .tour-number {
+      font-family: 'Oswald', sans-serif;
+      font-size: 44px; font-weight: 700; color: var(--white);
+      display: block; letter-spacing: 1px; margin-bottom: 6px;
+    }
+    .tour-label {
+      font-family: 'Poppins', sans-serif;
+      font-size: 14px; font-weight: 400; color: rgba(255,255,255,0.82);
+    }
+
+    /* ───── STATS ───── */
+    .stats-section {
+      background: linear-gradient(180deg, #091840 0%, #1565c0 50%, #0d3b8c 100%);
+      padding: 55px 20px 50px; text-align: center;
+    }
+
+    .stat-block { margin-bottom: 44px; }
+    .stat-block:last-child { margin-bottom: 0; }
+
+    .stat-icon {
+      width: 82px; height: 82px; background: var(--blue3);
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 14px;
+      box-shadow: 0 0 28px rgba(25,118,210,0.45);
+    }
+    .stat-icon svg { width: 38px; height: 38px; fill: var(--white); }
+
+    .stat-num {
+      font-family: 'Oswald', sans-serif;
+      font-size: 40px; font-weight: 700; color: var(--white);
+      display: block; letter-spacing: 1px; margin-bottom: 5px;
+    }
+    .stat-lbl {
+      font-family: 'Poppins', sans-serif;
+      font-size: 15px; font-weight: 400; color: rgba(255,255,255,0.85);
+    }
+
+    /* ───── DOWNLOAD SECTION ───── */
+    .download-section {
+      background: linear-gradient(180deg, #0d3b8c 0%, #091840 100%);
+      padding: 55px 28px 60px; text-align: center;
+      position: relative; overflow: hidden;
+    }
+
+    .download-section h2 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 24px; font-weight: 700;
+      color: var(--white); margin-bottom: 14px;
+    }
+
+    .dl-divider {
+      display: flex; align-items: center; justify-content: center;
+      gap: 5px; margin-bottom: 16px;
+    }
+    .dl-divider .line { width: 36px; height: 1.5px; background: rgba(255,255,255,0.35); }
+    .dl-divider .diamond {
+      width: 8px; height: 8px;
+      background: rgba(255,255,255,0.55); transform: rotate(45deg);
+    }
+
+    .download-section p {
+      font-size: 14px; font-weight: 400;
+      color: rgba(255,255,255,0.80);
+      line-height: 1.75; margin-bottom: 30px;
+    }
+
+    .btn-dl {
+      display: inline-flex; align-items: center; gap: 12px;
+      padding: 14px 30px;
+      border: 2px solid var(--white); border-radius: 50px;
+      color: var(--white); text-decoration: none;
+      background: transparent; cursor: pointer; transition: all 0.3s;
+    }
+    .btn-dl:hover { background: var(--white); color: var(--navy); }
+    .btn-dl svg { width: 28px; height: 28px; fill: currentColor; flex-shrink: 0; }
+
+    .btn-dl-text .dl-small {
+      display: block; font-family: 'Poppins', sans-serif;
+      font-size: 11px; font-weight: 400; opacity: 0.85;
+      line-height: 1; margin-bottom: 2px;
+    }
+    .btn-dl-text .dl-big {
+      display: block; font-family: 'Poppins', sans-serif;
+      font-size: 17px; font-weight: 700; line-height: 1;
+    }
+
+    /* ───── FOOTER ───── */
+    footer {
+      background: var(--navy); padding: 18px 20px; text-align: center;
+    }
+    footer p { font-size: 12px; color: rgba(255,255,255,0.5); }
+    footer span { color: var(--gold); }
+
+    /* ───── SCROLL TOP ───── */
+    .scroll-top-btn {
+      position: fixed; bottom: 22px; right: 18px;
+      width: 46px; height: 46px;
+      background: var(--blue3); border: none; border-radius: 50%;
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.35); z-index: 800;
+      transition: background 0.25s;
+    }
+    .scroll-top-btn:hover { background: var(--gold); }
+    .scroll-top-btn svg { width: 22px; height: 22px; fill: var(--white); }
+
+    /* Fade-in animation */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .hero-left { animation: fadeUp 0.7s ease both; }
+    .hero-right { animation: fadeUp 0.7s 0.15s ease both; }
+  </style>
+</head>
+<body>
+
+<!-- ── NAVBAR ── -->
+<nav class="navbar">
+  <div class="nav-brand">
+    <div class="logo-box">
+      <!-- Exact GMR Battle logo: crown + gamepad -->
+      <svg viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M13 21 L18 11 L26 18 L34 11 L39 21 Z" fill="#FFD700"/>
+        <rect x="8" y="21" width="36" height="20" rx="7" fill="white"/>
+        <rect x="14" y="29" width="8" height="3" rx="1.2" fill="#1565c0"/>
+        <rect x="17" y="26" width="3" height="8" rx="1.2" fill="#1565c0"/>
+        <circle cx="35" cy="27" r="2.3" fill="#1565c0"/>
+        <circle cx="40.5" cy="31" r="2.3" fill="#1565c0"/>
+        <circle cx="35" cy="35" r="2.3" fill="#1565c0"/>
+        <circle cx="29.5" cy="31" r="2.3" fill="#1565c0"/>
+      </svg>
+    </div>
+    <span class="brand-name">GMR BATTLE</span>
+  </div>
+
+  <button class="hamburger-btn" onclick="toggleNav()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+
+  <div class="nav-dropdown" id="navDropdown">
+    <a href="#about">About</a>
+    <a href="#features">Features</a>
+    <a href="#stats">Stats</a>
+    <a href="#download">Download</a>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-left">
+    <h1>Gmr Battle</h1>
+    <p>Gmr Battle Play tournaments and Earn</p>
+    <a href="#download" class="btn-hero">DOWNLOAD APP</a>
+  </div>
+  <div class="hero-right">
+    <div class="hero-right-inner">
+      <svg viewBox="0 0 24 24"><path d="M21 6H3c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-10 7H8v3H6v-3H3v-2h3V8h2v3h3v2zm4.5 2c-.83 0-1.5-.67-1.5-1.5S14.67 12 15.5 12s1.5.67 1.5 1.5S16.33 15 15.5 15zm3-3c-.83 0-1.5-.67-1.5-1.5S17.67 10 18.5 10s1.5.67 1.5 1.5S19.33 12 18.5 12z"/></svg>
+      <span>GMR BATTLE</span>
+    </div>
+  </div>
+</section>
+
+<!-- ── BLACK LOGO CENTER ── -->
+<section class="logo-center-section">
+  <div class="hex-logo-wrap">
+    <!-- Gold hexagon outline + black fill -->
+    <svg class="hex-bg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="60,3 113,32.5 113,87.5 60,117 7,87.5 7,32.5" fill="#FFD700"/>
+      <polygon points="60,11 107,37 107,83 60,109 13,83 13,37" fill="#000000"/>
+    </svg>
+    <!-- Crown + Gamepad icon in center -->
+    <svg class="hex-inner-icon" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M10 23 L15 13 L25 20 L35 13 L40 23 Z" fill="#FFD700"/>
+      <rect x="6" y="23" width="38" height="18" rx="6" fill="white"/>
+      <rect x="11" y="30" width="8" height="3" rx="1" fill="#1565c0"/>
+      <rect x="14" y="27" width="3" height="8" rx="1" fill="#1565c0"/>
+      <circle cx="34" cy="28" r="2.5" fill="#1565c0"/>
+      <circle cx="39.5" cy="32" r="2.5" fill="#1565c0"/>
+      <circle cx="34" cy="36" r="2.5" fill="#1565c0"/>
+      <circle cx="28.5" cy="32" r="2.5" fill="#1565c0"/>
+    </svg>
+  </div>
+  <h2>GMR BATTLE</h2>
+</section>
+
+<!-- ── ABOUT ── -->
+<section class="about-section" id="about">
+  <h2>About Gmr Battle</h2>
+  <div class="diamond-divider">
+    <div class="line"></div>
+    <div class="diamond"></div>
+    <div class="diamond"></div>
+    <div class="diamond"></div>
+    <div class="line"></div>
+  </div>
+  <p>We Host Esports Tournaments For Different Games. Check Out Application For Different Esports Games.</p>
+</section>
+
+<!-- ── FEATURES ── -->
+<section class="features-section" id="features">
+
+  <div class="feature-block">
+    <div class="feat-icon-wrap">
+      <!-- Speedometer icon - same as screenshot -->
+      <svg viewBox="0 0 24 24"><path d="M20.38 8.57l-1.23 1.85a8 8 0 0 1-.22 7.58H5.07A8 8 0 0 1 15.58 6.85l1.85-1.23A10 10 0 0 0 3.35 19a2 2 0 0 0 1.72 1h13.85a2 2 0 0 0 1.74-1 10 10 0 0 0-.27-10.44zm-9.79 6.84a2 2 0 0 0 2.83 0l5.66-8.49-8.49 5.66a2 2 0 0 0 0 2.83z"/></svg>
+    </div>
+    <h3>FAIR PLAY</h3>
+    <p>All matches are conducted fairly.Everyone got his reward according to his performance in game</p>
+  </div>
+
+  <div class="feature-block">
+    <div class="feat-icon-wrap">
+      <svg viewBox="0 0 24 24"><path d="M20.38 8.57l-1.23 1.85a8 8 0 0 1-.22 7.58H5.07A8 8 0 0 1 15.58 6.85l1.85-1.23A10 10 0 0 0 3.35 19a2 2 0 0 0 1.72 1h13.85a2 2 0 0 0 1.74-1 10 10 0 0 0-.27-10.44zm-9.79 6.84a2 2 0 0 0 2.83 0l5.66-8.49-8.49 5.66a2 2 0 0 0 0 2.83z"/></svg>
+    </div>
+    <h3>FAIR PLAY</h3>
+    <p>All matches are conducted fairly.Everyone got his reward according to his performance in game</p>
+  </div>
+
+</section>
+
+<!-- ── PRIZE ── -->
+<section class="prize-section">
+  <h3>Earn Some Exiting Prizes &amp; Uc &amp; Diamond Top up in Your Favourite Games.</h3>
+  <p>There is no points system or token or score or something else, people directly can earn Some Exiting Prizes with the Gmr Battle App.</p>
+</section>
+
+<!-- ── BLUE INFO SECTION ── -->
+<section class="blue-info-section">
+
+  <div class="info-row">
+    <div class="info-text">
+      <h4>Battle Ground mobile India</h4>
+      <p>Winning prize directly in your bank or wallet. Withdraw any wallet</p>
+    </div>
+    <div class="ad-tag"><span>Ad</span></div>
+  </div>
+
+  <div class="info-row">
+    <div class="info-text">
+      <h4>Social Media Connected</h4>
+      <p>User can register and login with social media and can connect with us</p>
+    </div>
+    <div class="ad-tag"><span>Ad</span></div>
+  </div>
+
+  <div class="info-row">
+    <div class="info-text">
+      <h4>Battle Ground mobile India</h4>
+      <p>Winning prize directly in your bank or wallet. Withdraw any wallet</p>
+    </div>
+    <div class="ad-tag"><span>Ad</span></div>
+  </div>
+
+  <div class="info-row">
+    <div class="info-text">
+      <h4>Social Media Connected</h4>
+      <p>User can register and login with social media and can connect with us</p>
+    </div>
+    <div class="ad-tag"><span>Ad</span></div>
+  </div>
+
+  <div class="info-row">
+    <div class="info-text">
+      <h4>Battle Ground mobile India</h4>
+      <p>Winning prize directly in your bank or wallet. Withdraw any wallet</p>
+    </div>
+    <div class="ad-tag"><span>Ad</span></div>
+  </div>
+
+  <div class="info-row">
+    <div class="info-text">
+      <h4>Social Media Connected</h4>
+      <p>User can register and login with social media and can connect with us</p>
+    </div>
+    <div class="ad-tag"><span>Ad</span></div>
+  </div>
+
+  <div class="info-row">
+    <div class="info-text">
+      <h4>Battle Ground mobile India</h4>
+      <p>Winning prize directly in your bank or wallet. Withdraw any wallet</p>
+    </div>
+    <div class="ad-tag"><span>Ad</span></div>
+  </div>
+
+  <div class="info-row">
+    <div class="info-text">
+      <h4>Social Media Connected</h4>
+      <p>User can register and login with social media and can connect with us</p>
+    </div>
+    <div class="ad-tag"><span>Ad</span></div>
+  </div>
+
+  <div class="info-row">
+    <div class="info-text">
+      <h4>Battle Ground mobile India</h4>
+      <p>Winning prize directly in your bank or wallet. Withdraw any wallet</p>
+    </div>
+    <div class="ad-tag"><span>Ad</span></div>
+  </div>
+
+  <div class="info-row">
+    <div class="info-text">
+      <h4>Social Media Connected</h4>
+      <p>User can register and login with social media and can connect with us</p>
+    </div>
+    <div class="ad-tag"><span>Ad</span></div>
+  </div>
+
+  <div class="info-row">
+    <div class="info-text">
+      <h4>Battle Ground mobile India</h4>
+      <p>Winning prize directly in your bank or wallet. Withdraw any wallet</p>
+    </div>
+    <div class="ad-tag"><span>Ad</span></div>
+  </div>
+
+  <div class="info-row">
+    <div class="info-text">
+      <h4>Social Media Connected</h4>
+      <p>User can register and login with social media and can connect with us</p>
+    </div>
+    <div class="ad-tag"><span>Ad</span></div>
+  </div>
+
+</section>
+
+<!-- ── TOURNAMENTS PLAYED ── -->
+<section class="tournaments-section">
+  <div class="tour-icon">
+    <svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+  </div>
+  <span class="tour-number" id="tourNum">0</span>
+  <span class="tour-label">Tournaments Played</span>
+</section>
+
+<!-- ── STATS ── -->
+<section class="stats-section" id="stats">
+
+  <div class="stat-block">
+    <div class="stat-icon">
+      <svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+    </div>
+    <span class="stat-num" id="s1">0</span>
+    <span class="stat-lbl">Total Participants</span>
+  </div>
+
+  <div class="stat-block">
+    <div class="stat-icon">
+      <svg viewBox="0 0 24 24"><path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/></svg>
+    </div>
+    <span class="stat-num" id="s2">0</span>
+    <span class="stat-lbl">Winning Amount</span>
+  </div>
+
+  <div class="stat-block">
+    <div class="stat-icon">
+      <svg viewBox="0 0 24 24"><path d="M21 7.28V5c0-1.1-.9-2-2-2H5C3.9 3 3 3.9 3 5v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2v-2.28A2 2 0 0 0 22 15v-4a2 2 0 0 0-1-1.72zM20 15h-7v-4h7v4zm-3-2.5c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5-.67 1.5-1.5 1.5-1.5-.67-1.5-1.5z"/></svg>
+    </div>
+    <span class="stat-num" id="s3">0</span>
+    <span class="stat-lbl">Rewards</span>
+  </div>
+
+</section>
+
+<!-- ── DOWNLOAD ── -->
+<section class="download-section" id="download">
+  <h2>Download Available</h2>
+  <div class="dl-divider">
+    <div class="line"></div>
+    <div class="diamond"></div>
+    <div class="diamond"></div>
+    <div class="diamond"></div>
+    <div class="line"></div>
+  </div>
+  <p>Now play and earn by downloading latest<br>version of Gmr Battle.</p>
+
+  <a href="https://play.google.com/store" target="_blank" class="btn-dl">
+    <!-- Android robot icon -->
+    <svg viewBox="0 0 24 24">
+      <path d="M6 18c0 .55.45 1 1 1h1v3.5c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5V19h2v3.5c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5V19h1c.55 0 1-.45 1-1V8H6v10zM3.5 8C2.67 8 2 8.67 2 9.5v7c0 .83.67 1.5 1.5 1.5S5 17.33 5 16.5v-7C5 8.67 4.33 8 3.5 8zm17 0c-.83 0-1.5.67-1.5 1.5v7c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5v-7c0-.83-.67-1.5-1.5-1.5zm-4.97-5.84l1.3-1.3c.2-.2.2-.51 0-.71-.2-.2-.51-.2-.71 0l-1.48 1.48C14.05 1.23 13.05 1 12 1c-1.05 0-2.05.23-2.94.63L7.57.15c-.2-.2-.51-.2-.71 0-.2.2-.2.51 0 .71l1.31 1.31C6.41 3.3 5 5.47 5 8h14c0-2.53-1.41-4.7-3.47-5.84zM10 5H9V4h1v1zm5 0h-1V4h1v1z"/>
+    </svg>
+    <div class="btn-dl-text">
+      <span class="dl-small">Available App</span>
+      <span class="dl-big">Download Here</span>
+    </div>
+  </a>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <p>&copy; 2024 <span>GMR Battle</span>. All rights reserved.</p>
+</footer>
+
+<!-- ── SCROLL TOP BUTTON ── -->
+<button class="scroll-top-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">
+  <svg viewBox="0 0 24 24"><path d="M7.41 15.41L12 10.83l4.59 4.58L18 14l-6-6-6 6z"/></svg>
+</button>
+
+<script>
+  // ── Hamburger toggle
+  function toggleNav() {
+    document.getElementById('navDropdown').classList.toggle('show');
+  }
+  document.querySelectorAll('.nav-dropdown a').forEach(a => {
+    a.addEventListener('click', () => document.getElementById('navDropdown').classList.remove('show'));
+  });
+
+  // ── Animated counter
+  function animateCount(el, target, duration) {
+    let start = 0;
+    const step = target / (duration / 16);
+    const tick = () => {
+      start += step;
+      if (start >= target) { el.textContent = target.toLocaleString(); return; }
+      el.textContent = Math.floor(start).toLocaleString();
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+
+  const counters = [
+    { id: 'tourNum', val: 155187 },
+    { id: 's1', val: 1341403 },
+    { id: 's2', val: 204419 },
+    { id: 's3', val: 151405 },
+  ];
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const c = counters.find(x => x.id === e.target.id);
+        if (c) { animateCount(e.target, c.val, 1800); io.unobserve(e.target); }
+      }
+    });
+  }, { threshold: 0.5 });
+
+  counters.forEach(c => {
+    const el = document.getElementById(c.id);
+    if (el) io.observe(el);
+  });
+</script>
+
+</body>
+</html>
